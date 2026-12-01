@@ -1,5 +1,20 @@
 (() => {
   'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    document.documentElement.classList.add('reveal-ready');
+    const revealObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    }, { threshold: 0.12 });
+    document.querySelectorAll('main > section:not(.hero)').forEach(section => {
+      section.classList.add('reveal-item');
+      revealObserver.observe(section);
+    });
+  }
   const $ = selector => document.querySelector(selector);
   const form = $('#bookingForm');
   const participantsFields = $('#participantsFields');
