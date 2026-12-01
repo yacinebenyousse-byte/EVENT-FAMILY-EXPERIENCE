@@ -1,0 +1,9 @@
+﻿/* Narrow, email-client-like preview sheet; loaded only in the isolated admin iframe. */
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#090a0d;color:#f3f2ef;font-family:Arial,Helvetica,sans-serif}
+.mail-outer{width:100%;padding:28px 12px;background:linear-gradient(135deg,#090a0d,#292c32 52%,#111216)}
+.mail-card{width:100%;max-width:600px;margin:0 auto;background:#111216;border:1px solid #727984;border-radius:12px;overflow:hidden}
+.mail-pad{padding:32px 36px}
+.mail-title{font-size:37px;line-height:1.08}
+.mail-warning{background:#762631;color:#fff;text-align:center;padding:13px 16px;font-weight:bold}
+@media(max-width:600px){.mail-outer{padding:10px}.mail-pad{padding:23px 18px!important}.mail-title{font-size:29px!important}.mail-card{width:100%}}

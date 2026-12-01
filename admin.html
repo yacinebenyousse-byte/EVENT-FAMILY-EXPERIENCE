@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <title>Contrôle et administration — EVENT FAMILY EXPERIENCE</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin-events.css">
+  <script src="admin.js" defer></script>
+  <script src="admin-events.js" defer></script>
+</head>
+<body class="admin-page">
+  <div class="announcement">ACCÈS ÉQUIPE — CONTRÔLE DES BILLETS</div>
+  <main class="container admin-wrap">
+    <img class="page-logo" src="assets/logo-efe.png" alt="Logo EVENT FAMILY EXPERIENCE" width="72" height="72">
+    <div class="eyebrow">THE RED CARPET EXPERIENCE</div>
+    <h1>Console <em>organisateur.</em></h1>
+    <p class="admin-lead">Contrôle sécurisé des entrées, suivi de la billetterie et préparation des annonces. Les données affichées proviennent uniquement de la base configurée pour ce serveur.</p>
+
+    <nav class="admin-section-nav" aria-label="Navigation administration"><a href="#dashboardTitle">Tableau de bord</a><a href="#eventsTitle">Mes événements</a><a href="#entryTitle">Contrôle d’entrée</a><a href="#notifications">Notifications</a></nav>
+    <section class="admin-section admin-auth" aria-labelledby="authTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow">ACCÈS SÉCURISÉ</div><h2 id="authTitle">Authentification organisateur</h2></div>
+        <span class="security-chip">HTTPS requis en production</span>
+      </div>
+      <div class="admin-controls">
+        <label>Utilisateur administrateur<input id="user" autocomplete="username" placeholder="Identifiant équipe"></label>
+        <label>Mot de passe<input id="password" type="password" autocomplete="current-password"></label>
+      </div>
+      <p class="admin-hint">Les identifiants restent dans cette page et ne sont pas stockés dans le navigateur.</p>
+    </section>
+
+    <section class="admin-section" aria-labelledby="dashboardTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow">PILOTAGE — ACTUALISATION AUTOMATIQUE</div><h2 id="dashboardTitle">Tableau de bord</h2></div>
+        <div class="dashboard-actions"><span id="environmentBadge" class="environment-badge">Mode non vérifié</span><button id="refreshDashboard" type="button">Actualiser</button></div>
+      </div>
+      <div class="dashboard-grid" id="dashboardGrid" aria-live="polite">
+        <article class="metric-card"><span>Réservations</span><strong id="metricReservations">—</strong><small>Total enregistré</small></article>
+        <article class="metric-card"><span>Participants inscrits</span><strong id="metricParticipants">—</strong><small>Hors commandes annulées</small></article>
+        <article class="metric-card"><span>Billets générés</span><strong id="metricTickets">—</strong><small>Émis dans la base</small></article>
+        <article class="metric-card"><span>Billets utilisés</span><strong id="metricUsed">—</strong><small>Participants passés au moins une fois</small></article>
+        <article class="metric-card"><span>Participants attendus</span><strong id="metricExpected">—</strong><small>Billets actifs payés</small></article>
+        <article class="metric-card"><span>Remplissage</span><strong id="metricFill">—</strong><small id="metricCapacity">Capacité non configurée</small></article>
+        <article class="metric-card"><span>Places restantes</span><strong id="metricRemaining">—</strong><small>Inclut les réservations temporaires</small></article>
+        <article class="metric-card"><span>Recettes confirmées</span><strong id="metricRevenue">—</strong><small>Hors paiements non confirmés</small></article>
+        <article class="metric-card"><span>Réservations en attente</span><strong id="metricPending">—</strong><small>Réservation temporaire active</small></article>
+        <article class="metric-card"><span>Échecs de paiement</span><strong id="metricFailures">—</strong><small>Statut paiement failed</small></article>
+      </div>
+      <p id="dashboardFeedback" class="admin-feedback" role="status">Saisissez vos identifiants puis actualisez les indicateurs.</p>
+      <p id="dashboardUpdated" class="admin-hint"></p>
+    </section>
+
+    <section class="admin-section event-manager-section" id="events" aria-labelledby="eventsTitle">
+      <div class="section-heading"><div><div class="eyebrow">ORGANISATION — CONFIGURATION PAR ÉVÉNEMENT</div><h2 id="eventsTitle">Mes événements</h2></div><div class="dashboard-actions"><span id="eventManagerEnvironment" class="environment-badge">Module non vérifié</span><button id="refreshEvents" type="button" class="button-secondary">Actualiser</button></div></div>
+      <p>Créer, modifier, dupliquer, prévisualiser et archiver les événements sans modifier le code. Les réservations, tarifs et jauges sont isolés par événement. Les changements de dates ou de capacité sont contrôlés côté serveur.</p>
+      <p id="eventsFeedback" class="admin-feedback" role="status">Authentification organisateur requise. La migration de schéma et l’activation du module restent manuelles.</p>
+      <div class="event-manager-layout">
+        <div class="event-list-panel"><div class="section-heading"><h3>Événements configurés</h3><label class="event-inline-check"><input id="showArchivedEvents" type="checkbox"> Inclure les archivés</label></div><button id="newEventButton" type="button">Créer un événement</button><div id="eventCards" class="event-card-list" aria-live="polite"></div></div>
+        <div class="event-editor-panel">
+          <form id="eventEditor" class="event-editor" hidden>
+            <div class="section-heading"><h3 id="eventEditorTitle">Nouvel événement</h3><button id="closeEventEditor" class="button-secondary" type="button">Fermer</button></div>
+            <input id="editEventId" type="hidden">
+            <div class="admin-controls event-form-grid">
+              <label>Nom<input id="eventNameInput" maxlength="120" required></label><label>Slug public<input id="eventSlugInput" maxlength="80" pattern="[a-z0-9]+(-[a-z0-9]+)*" required></label>
+              <label>Organisation<input id="eventOrganizerInput" maxlength="120" required></label><label>Statut<select id="eventStatusInput"><option value="draft">Brouillon</option><option value="published">Publié</option></select></label>
+              <label>Date de début<input id="eventStartInput" type="date" required></label><label>Date de fin<input id="eventEndInput" type="date" required></label>
+              <label>Région annoncée<input id="eventRegionInput" maxlength="120" placeholder="Yvelines"></label><label>Capacité confirmée<input id="eventCapacityInput" type="number" min="1" max="1000000" step="1" placeholder="À renseigner"></label>
+              <label>Nom du lieu<input id="eventVenueNameInput" maxlength="160"></label><label>Adresse du lieu<input id="eventVenueAddressInput" maxlength="300"></label>
+              <label>Affiche (chemin local /assets/)<input id="eventPosterInput" maxlength="160" placeholder="/assets/affiche.jpg"></label><label>Logo (chemin local /assets/)<input id="eventLogoInput" maxlength="160" placeholder="/assets/logo.svg"></label>
+            </div>
+            <label class="event-wide-field">Description<textarea id="eventDescriptionInput" maxlength="4000" rows="3"></textarea></label>
+            <label class="event-inline-check"><input id="eventVenueConfirmedInput" type="checkbox"> Adresse officiellement confirmée</label>
+            <div class="event-module-grid"><label class="event-inline-check"><input id="eventAccommodationInput" type="checkbox"> Collecter les préférences d’hébergement</label><label class="event-inline-check"><input id="eventCateringInput" type="checkbox"> Collecter les préférences de restauration</label><label class="event-inline-check"><input id="eventNotificationsInput" type="checkbox"> Notifications organisateur activées</label></div>
+            <label class="event-wide-field">Programme JSON <small>Liste d’objets : title, description, date, startsAt, endsAt.</small><textarea id="eventProgramInput" rows="4">[]</textarea></label>
+            <div class="event-theme-grid"><label>Fond<input id="eventThemeBg" type="color" value="#080a0e"></label><label>Panneau<input id="eventThemeSurface" type="color" value="#15181e"></label><label>Accent<input id="eventThemeAccent" type="color" value="#c9ced6"></label></div>
+            <button type="submit">Enregistrer la configuration</button>
+          </form>
+          <div id="eventWorkspace" class="event-workspace" hidden>
+            <div class="event-workspace-heading"><div><p class="eyebrow">CONFIGURATION ÉVÉNEMENT</p><h3 id="selectedEventTitle"></h3><p id="selectedEventLink"></p></div><div class="event-workspace-actions"><button id="editEventButton" type="button" class="button-secondary">Modifier</button><button id="duplicateEventButton" type="button" class="button-secondary">Dupliquer</button><button id="archiveEventButton" type="button" class="button-secondary">Archiver</button></div></div>
+            <div id="eventMetrics" class="event-metric-grid"></div>
+            <div class="event-workspace-grid">
+              <section class="event-tool-card"><h4>Catégories et tarifs</h4><div id="eventCategories" class="event-category-list"></div><form id="categoryForm" class="event-mini-form"><label>Nom<input name="name" maxlength="100" required></label><label>Tarif en euros<input name="price" type="number" min="0" max="100000" step="0.01" required></label><label>Limite de quantité (facultative)<input name="limit" type="number" min="1" step="1"></label><label>Description<input name="description" maxlength="800"></label><button type="submit">Ajouter la catégorie</button></form></section>
+              <section class="event-tool-card"><h4>Chambres et nuits</h4><form id="roomForm" class="event-mini-form"><label>Nom de chambre<input name="name" maxlength="100" required></label><label>Type<select name="type"><option value="single">Individuelle</option><option value="double">Double</option><option value="triple">Triple</option><option value="quad">Quadruple</option><option value="collective">Collective</option></select></label><label>Places<input name="capacity" type="number" min="1" max="100" required></label><button type="submit">Créer la chambre</button></form><form id="roomNightForm" class="event-mini-form"><label>Chambre<select name="room" required></select></label><label>Nuit<input name="night" type="date" required></label><label>Places cette nuit<input name="capacity" type="number" min="1" max="100" required></label><button type="submit">Définir les disponibilités</button></form><div id="eventRooms" class="event-list-compact"></div><p class="admin-hint">Aucune chambre ni capacité n’est préremplie.</p></section>
+              <section class="event-tool-card"><h4>Repas — volumes agrégés</h4><button id="loadMealCounts" type="button" class="button-secondary">Actualiser les quantités</button><div id="eventMeals" class="event-list-compact"></div><p class="admin-hint">Les allergies et autres détails sensibles ne sont jamais inclus dans ces volumes ni dans les e-mails.</p></section>
+              <section class="event-tool-card"><h4>Destinataires organisateurs</h4><p class="admin-hint">Jusqu’à cinq adresses par rôle, séparées par des virgules. En mode sandbox, toutes les adresses doivent être le destinataire Mailtrap configuré.</p><form id="recipientForm" class="event-mini-form"><label>Finance<input name="finance" type="text" placeholder="adresse@example.test"></label><label>Opérations<input name="operations" type="text"></label><label>Hébergement<input name="accommodation" type="text"></label><label>Restauration<input name="catering" type="text"></label><button type="submit">Enregistrer les destinataires</button></form><div class="event-preview-row"><select id="notificationRole"><option value="finance">Finance</option><option value="operations">Opérations</option><option value="accommodation">Hébergement</option><option value="catering">Restauration</option></select><button id="previewEventNotification" type="button" class="button-secondary">Prévisualiser e-mail fictif</button></div><iframe id="eventEmailPreview" title="Aperçu notification organisateur" sandbox="allow-same-origin" hidden></iframe></section>
+              <section class="event-tool-card event-bookings-card"><h4>Réservations et préférences</h4><div class="event-admin-actions"><button id="loadEventReservations" type="button" class="button-secondary">Afficher les réservations</button><button id="exportEventParticipants" type="button" class="button-secondary">Exporter ce seul événement (CSV)</button></div><div class="orders-table-wrap"><table class="orders-table"><thead><tr><th>Référence</th><th>Participant(s)</th><th>Montant</th><th>Statut</th><th>Billets</th><th>Préférences</th></tr></thead><tbody id="eventReservations"></tbody></table></div><div id="eventReservationPreferences" class="event-private-preferences" hidden></div></section>
+              <section class="event-tool-card"><h4>Attributions de chambres</h4><form id="assignmentForm" class="event-mini-form"><label>Réservation payée<select name="reservation" required></select></label><label>Participant<select name="participant" required></select></label><label>Chambre<select name="room" required></select></label><label>Nuit<input name="night" type="date" required></label><label>État<select name="status"><option value="proposed">Proposée</option><option value="confirmed">Confirmée</option></select></label><button type="submit">Enregistrer l’attribution</button></form><div id="roomAssignments" class="event-list-compact"></div></section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section entry-section" aria-labelledby="entryTitle">
+      <div class="section-heading">
+        <div><div class="eyebrow">ACCUEIL — SCAN À L’ENTRÉE</div><h2 id="entryTitle">Contrôle des billets</h2></div>
+        <span class="entry-state-legend"><i class="dot dot-valid"></i>Valide <i class="dot dot-invalid"></i>Invalide <i class="dot dot-used"></i>Déjà utilisé <i class="dot dot-unknown"></i>Inconnu</span>
+      </div>
+      <div class="admin-controls">
+        <label>Jour contrôlé<select id="eventDay"><option value="2026-12-31">31 décembre 2026</option><option value="2027-01-01">1er janvier 2027</option><option value="2027-01-02">2 janvier 2027</option></select></label>
+      </div>
+      <div class="entry-panel">
+        <div class="entry-panel-title"><span class="entry-icon">⌗</span><div><strong>Scanner le QR code</strong><small>Caméra arrière du téléphone ou lecteur QR externe.</small></div></div>
+        <div class="admin-controls scan-controls">
+          <label class="grow-field">Code sécurisé du billet<input id="ticketCode" placeholder="EFE:v1:…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button id="checkin" type="button">Contrôler l’entrée</button>
+          <button id="scanToggle" class="button-secondary" type="button">Ouvrir la caméra</button>
+        </div>
+        <video id="camera" autoplay muted playsinline aria-label="Aperçu de la caméra de scan"></video>
+        <p class="admin-hint">La caméra nécessite HTTPS ou localhost et une API de lecture QR prise en charge par le navigateur. Le contrôle est limité aux dates de l’événement.</p>
+      </div>
+      <div class="entry-panel">
+        <div class="entry-panel-title"><span class="entry-icon">#</span><div><strong>Contrôle par référence</strong><small>La référence individuelle est imprimée sur le billet PDF.</small></div></div>
+        <div class="admin-controls scan-controls">
+          <label class="grow-field">Référence du billet<input id="ticketReference" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <button id="checkReference" type="button">Valider la référence</button>
+        </div>
+      </div>
+      <div id="adminResult" class="admin-result result-idle" role="status" aria-live="assertive">Aucun contrôle effectué.</div>
+      <div class="entry-panel">
+        <div class="entry-panel-title"><span class="entry-icon">⌕</span><div><strong>Rechercher un participant</strong><small>Recherche limitée aux billets émis. Aucun e-mail n’est affiché.</small></div></div>
+        <div class="admin-controls scan-controls">
+          <label class="grow-field">Nom, prénom ou référence<input id="participantQuery" type="search" maxlength="100" placeholder="Au moins 2 caractères"></label>
+          <button id="searchParticipants" type="button">Rechercher</button>
+        </div>
+        <ol id="participantResults" class="participant-results" aria-live="polite"></ol>
+      </div>
+    </section>
+
+    <section class="admin-section" aria-labelledby="capacityTitle">
+      <div class="section-heading"><div><div class="eyebrow">JAUGE — ÉVÉNEMENT</div><h2 id="capacityTitle">Capacité de la billetterie</h2></div></div>
+      <form id="capacityForm" class="admin-controls">
+        <label>Capacité totale confirmée par l’organisateur<input id="eventCapacity" type="number" min="1" max="1000000" step="1" required placeholder="À configurer"></label>
+        <button type="submit">Enregistrer la capacité</button>
+      </form>
+      <p id="capacityFeedback" class="admin-feedback" role="status">Aucune capacité définie : les paiements restent désactivés.</p>
+    </section>
+
+    <section class="admin-section" id="bookings" aria-labelledby="bookingsTitle">
+      <div class="section-heading"><div><div class="eyebrow">BILLETTERIE — INSCRIPTIONS</div><h2 id="bookingsTitle">Réservations enregistrées</h2></div></div>
+      <p>Les coordonnées ne sont accessibles qu’à l’équipe authentifiée. L’export CSV est protégé côté serveur.</p>
+      <div class="admin-controls">
+        <button type="button" id="loadOrders">Afficher les réservations</button>
+        <button type="button" id="exportOrders" class="button-secondary">Exporter les participants CSV</button>
+        <label>Recherche dans les 100 dernières réservations<input id="orderSearch" type="search" maxlength="100" placeholder="Nom, e-mail ou référence"></label>
+      </div>
+      <p id="salesSummary" class="admin-feedback" role="status"></p>
+      <div class="orders-table-wrap"><table class="orders-table" id="ordersTable"><thead><tr><th>Référence</th><th>Réservataire</th><th>E-mail</th><th>Participants</th><th>Total</th><th>Paiement</th><th>Envoi</th><th>Action</th></tr></thead><tbody></tbody></table></div>
+      <p id="ordersFeedback" class="admin-feedback" role="status"></p>
+    </section>
+
+    <section class="admin-section" aria-labelledby="emailPreviewTitle">
+      <div class="section-heading"><div><div class="eyebrow">APERÇU TRANSACTIONNEL</div><h2 id="emailPreviewTitle">E-mail de confirmation</h2></div><button id="previewEmail" type="button" class="button-secondary">Prévisualiser</button></div>
+      <p class="admin-hint">Aperçu avec données fictives. Aucun message n’est envoyé.</p>
+      <p id="emailPreviewAttachment" class="attachment-chip" hidden></p>
+      <iframe id="emailPreviewFrame" title="Aperçu de l’e-mail de confirmation" loading="lazy" sandbox="allow-same-origin" hidden></iframe>
+    </section>
+
+    <section class="admin-section" aria-labelledby="audienceTitle">
+      <div class="eyebrow">COMMUNICATIONS — CLIENTS ABONNÉS</div><h2 id="audienceTitle">Inviter aux prochaines soirées</h2>
+      <p>Les adresses d’achat restent distinctes des abonnements. Les annonces partent uniquement vers les personnes ayant consenti et confirmé leur inscription.</p>
+      <button id="refreshAudience" type="button">Afficher le nombre d’abonnés</button><p id="audienceSummary" role="status">Connexion administrateur requise.</p>
+      <form id="campaignForm" class="campaign-form">
+        <label>Sujet de l’annonce<input name="subject" id="campaignSubject" minlength="4" maxlength="120" required placeholder="Notre prochaine soirée arrive ✦"></label>
+        <label>Message de la soirée<textarea id="campaignBody" minlength="20" maxlength="4000" required placeholder="Présentez le nouvel événement, sa date et ses informations confirmées."></textarea></label>
+        <label>Lien du nouvel événement <small>(HTTPS, facultatif)</small><input id="campaignLink" type="url" placeholder="https://votre-site.fr/evenement"></label>
+        <div class="admin-controls"><button id="prepareCampaign" type="submit">Créer la campagne sans envoi</button><button id="previewCampaign" type="button" class="button-secondary">Prévisualiser le message</button></div>
+      </form>
+      <div id="campaignStatus" class="admin-result result-idle" role="status">Aucune campagne préparée.</div>
+      <div id="campaignPreview" class="campaign-preview" aria-live="polite" hidden></div>
+      <button id="sendCampaign" type="button" disabled>Envoyer une vague (15 e-mails max.)</button>
+      <p>Chaque vague est limitée à 15 e-mails et réservée aux abonnés confirmés. Vérifiez le texte avant tout envoi.</p>
+      <div id="pastCampaigns"></div>
+    </section>
+    <section class="admin-section notifications-section" id="notifications" aria-labelledby="notificationsTitle">
+      <div class="section-heading"><div><div class="eyebrow">ALERTES — RAPPORTS</div><h2 id="notificationsTitle">Notifications organisateurs</h2></div><span id="notificationEnvironment" class="environment-badge">Envoi désactivé</span></div>
+      <p id="notificationGuard" class="admin-hint" role="status">Configuration désactivée par défaut. Les envois SMTP acceptés ne garantissent pas la réception.</p>
+      <form id="notificationSettingsForm">
+        <div class="admin-controls notification-global-controls">
+          <label class="checkbox-label"><input id="notificationEnabled" type="checkbox"> Activer la file de notifications</label>
+          <label>Rapports automatiques<select id="reportFrequency"><option value="off">Désactivés</option><option value="daily">Quotidiens</option><option value="weekly">Hebdomadaires</option></select></label>
+          <label>Heure (Europe/Paris)<input id="reportTime" type="time" value="09:00"></label>
+          <label>Seuil d’alerte de remplissage (%)<input id="fillThreshold" type="number" min="10" max="100" step="1" value="90"></label>
+        </div>
+        <div id="notificationEvents" class="notification-event-grid"></div>
+        <button id="saveNotificationSettings" type="submit">Enregistrer la configuration</button>
+      </form>
+      <div class="notification-preview-tools">
+        <h3>Aperçus sans envoi</h3>
+        <div class="admin-controls">
+          <label>Notification<select id="notificationPreviewEvent"></select></label>
+          <label>Responsabilité<select id="notificationPreviewRole"></select></label>
+          <button id="previewOrganizerNotification" type="button" class="button-secondary">Aperçu e-mail organisateur</button>
+        </div>
+        <div class="admin-controls"><label>Rapport<select id="reportPreviewType"><option value="daily">Quotidien</option><option value="weekly">Hebdomadaire</option></select></label><button id="previewOrganizerReport" type="button" class="button-secondary">Prévisualiser le rapport</button><button id="queueManualReport" type="button">Générer le rapport manuel</button></div>
+        <pre id="reportPreview" class="report-preview" hidden></pre>
+        <iframe id="notificationPreviewFrame" title="Aperçu notification organisateur" sandbox="allow-same-origin" loading="lazy" hidden></iframe>
+      </div>
+      <div class="notification-history">
+        <div class="section-heading"><h3>Historique de la file</h3><button id="refreshNotificationHistory" type="button" class="button-secondary">Actualiser</button></div>
+        <p id="notificationHistoryFeedback" class="admin-feedback" role="status">Authentification administrateur requise.</p>
+        <div class="orders-table-wrap"><table class="orders-table"><thead><tr><th>Type</th><th>Rôle</th><th>Statut</th><th>Tentatives</th><th>Dernier code</th><th>Créé</th><th>Action</th></tr></thead><tbody id="notificationHistory"></tbody></table></div>
+      </div>
+      <p class="admin-hint">L’état « Accepté SMTP » signifie que le serveur SMTP a accepté le message; il ne prouve pas sa réception. Les données d’hébergement, restauration et collaboration ne sont pas encore raccordées.</p>
+    </section>
+    <a href="index.html" class="text-link">← Revenir au site</a>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,28 @@
+{
+  "name": "event-family-experience-billetterie",
+  "private": true,
+  "version": "2.0.0",
+  "description": "EVENT FAMILY EXPERIENCE : inscriptions, paiements Stripe, QR affichés et newsletters double opt-in",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preview": "node demo-server.mjs",
+    "start": "node server.js",
+    "reconcile:paid:dry-run": "node scripts/reconcile-paid-reservation.js",
+    "migrate:events:copy": "node scripts/migrate-events-copy.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node --check server.js && node --check scripts/reconcile-paid-reservation.js && node --check scripts/migrate-events-copy.js && node --check lib/reconciliation.js && node --check app.js && node --check admin.js && node --check admin-events.js && node --check event.js && node --check lib/core.js && node --check lib/payment-mode.js && node --check lib/storage.js && node --check lib/payments.js && node --check lib/notifications.js && node --check lib/export.js && node --check lib/tickets.js && node --check lib/audience.js && node --check lib/event-engine.js && node --check merci.js && node --check abonnement.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "nodemailer": "^10.6.1",
+    "pdfkit": "^0.17.0",
+    "qrcode": "^1.5.4",
+    "stripe": "^18.0.0"
+  }
+}

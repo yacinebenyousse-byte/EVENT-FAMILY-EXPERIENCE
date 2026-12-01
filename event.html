@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a0e">
+  <meta name="description" content="Réservation événementielle EVENT FAMILY EXPERIENCE">
+  <title>Événement — EVENT FAMILY EXPERIENCE</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/event.css">
+  <script src="/event.js" defer></script>
+</head>
+<body class="event-page">
+  <header class="event-topbar">
+    <a class="event-brand" href="/" aria-label="EVENT FAMILY EXPERIENCE, accueil">
+      <img src="/assets/logo-efe.png" alt="" width="48" height="48">
+      <span>EVENT FAMILY<br><strong>EXPERIENCE</strong></span>
+    </a>
+    <span class="event-top-note">ÉVÉNEMENTIEL · YVELINES</span>
+  </header>
+  <main class="event-shell">
+    <div id="eventStatus" class="event-status" role="status" aria-live="polite">Chargement de l’événement…</div>
+    <section id="eventContent" hidden>
+      <section class="event-hero" aria-labelledby="eventName">
+        <div class="event-hero-copy">
+          <img id="eventLogo" class="event-identity-logo" alt="Logo de l’événement" hidden>
+          <p id="eventOrganizer" class="event-eyebrow">EVENT FAMILY EXPERIENCE</p>
+          <h1 id="eventName">Événement</h1>
+          <p id="eventDescription" class="event-description"></p>
+          <div class="event-meta">
+            <span><b>DATES</b><span id="eventDates"></span></span>
+            <span><b>LE LIEU</b><span id="eventVenue"></span></span>
+          </div>
+        </div>
+        <figure class="event-poster" id="posterWrap"><img id="eventPoster" alt="Affiche de l’événement" hidden><span id="posterFallback">EFE</span></figure>
+      </section>
+      <section class="event-program" id="programSection" hidden>
+        <div><p class="event-eyebrow">TEMPS FORTS</p><h2>Programme</h2></div>
+        <div id="eventProgram" class="event-program-list"></div>
+      </section>
+      <section id="reservation" class="booking-shell" aria-labelledby="bookingTitle">
+        <aside class="booking-intro">
+          <p class="event-eyebrow">VOTRE RÉSERVATION</p>
+          <h2 id="bookingTitle">Un séjour, vos choix.</h2>
+          <p>Les préférences d’hébergement et de restauration sont facultatives. Elles ne constituent pas une réservation de chambre ni la confirmation d’un repas.</p>
+          <div id="paymentGuard" class="payment-guard" role="status"></div>
+          <div class="booking-steps"><span>01 Billets</span><span>02 Participants</span><span>03 Récapitulatif</span></div>
+        </aside>
+        <form id="bookingForm" class="booking-form">
+          <div class="form-step-heading"><span>01</span><div><p class="event-eyebrow">BILLETTERIE</p><h3>Choisissez vos billets</h3></div></div>
+          <label class="event-field">Catégorie de billet<select id="ticketCategory" required></select></label>
+          <div class="booking-row">
+            <label class="event-field">Nombre de billets<input id="ticketQty" type="number" min="1" max="4" step="1" value="1" required></label>
+            <div class="price-preview"><span>Montant estimé</span><strong id="totalPrice">—</strong><small>Prix calculé et revérifié côté serveur</small></div>
+          </div>
+          <div id="participants" class="participant-fields"></div>
+          <div class="form-step-heading"><span>02</span><div><p class="event-eyebrow">COORDONNÉES</p><h3>Contact de réservation</h3></div></div>
+          <div class="booking-row"><label class="event-field">Prénom<input id="buyerFirstName" autocomplete="given-name" maxlength="100" required></label><label class="event-field">Nom<input id="buyerLastName" autocomplete="family-name" maxlength="100" required></label></div>
+          <label class="event-field">Adresse e-mail<input id="buyerEmail" type="email" autocomplete="email" maxlength="254" required></label>
+          <label id="marketingWrap" class="event-check"><input id="marketingOptIn" type="checkbox"><span>Je souhaite recevoir les annonces des prochains événements. Je pourrai me désabonner à tout moment.</span></label>
+          <div class="summary-card"><p class="event-eyebrow">03 · VÉRIFICATION</p><h3>Récapitulatif avant paiement</h3><div id="bookingSummary"></div><label class="event-check terms-check"><input id="acceptTerms" type="checkbox" required><span>J’ai lu et j’accepte les <a href="/conditions.html" target="_blank" rel="noopener">conditions de réservation</a> et la <a href="/confidentialite.html" target="_blank" rel="noopener">notice de confidentialité</a>.</span></label>
+            <button id="checkoutButton" class="event-submit" type="submit" disabled>Continuer vers le paiement sécurisé</button>
+            <p id="bookingFeedback" class="booking-feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </section>
+    <footer class="event-footer"><span>EVENT FAMILY EXPERIENCE</span><span>Un accueil élégant, des souvenirs mémorables.</span></footer>
+  </main>
+</body>
+</html>
