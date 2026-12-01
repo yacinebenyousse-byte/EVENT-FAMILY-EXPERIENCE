@@ -1,4 +1,4 @@
-﻿# EVENT FAMILY EXPERIENCE — project guidance
+# EVENT FAMILY EXPERIENCE — project guidance
 
 ## Preserve the existing application
 - Extend the existing Node.js/Express, SQLite and static HTML/CSS/JS application. Avoid a rewrite or heavy framework unless a roadmap task justifies it.

@@ -1,4 +1,4 @@
-﻿name: Node checks
+name: Node checks
 on:
   workflow_dispatch:
 permissions:

@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "EVENT FAMILY EXPERIENCE",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
   "forwardPorts": [3000],
