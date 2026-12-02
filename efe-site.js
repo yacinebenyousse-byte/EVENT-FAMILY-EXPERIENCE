@@ -99,6 +99,10 @@ async function startEfeSite() {
     try {
       response = await fetch('/api/events', { cache: 'no-store', signal: controller.signal, credentials: 'same-origin' });
     } finally { clearTimeout(timeout); }
+    if (response.headers.get('x-efe-demo') === 'true') {
+      const banner = element('div', 'demo-banner', 'APERÇU DE TRAVAIL — AUCUNE RÉSERVATION NI AUCUN PAIEMENT');
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
     if (!response.ok) throw new Error('Public event catalog unavailable');
     const cards = selectPublicEventCards(await response.json());
     const future = cards.filter(item => item.stage !== 'past');
