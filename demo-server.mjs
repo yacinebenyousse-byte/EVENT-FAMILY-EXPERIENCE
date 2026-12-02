@@ -12,7 +12,7 @@ http.createServer(async(req,res)=>{
   if(url.pathname.startsWith('/api/')){res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Démonstration uniquement.'}));return;}
   const name=decodeURIComponent(url.pathname==='/'?'/index.html':url.pathname);
   // Démo accessible uniquement aux ressources publiques : jamais .env, base SQLite ou code serveur.
-  const allowed=new Set(['/index.html','/merci.html','/admin.html','/mentions-legales.html','/conditions.html','/confidentialite.html','/confirmer-abonnement.html','/desabonnement.html','/app.js','/merci.js','/abonnement.js','/admin.js','/styles.css','/home-v3.css','/assets/favicon.svg','/assets/logo-efe.png','/assets/red-carpet-scene.svg']);
+  const allowed=new Set(['/index.html','/merci.html','/admin.html','/mentions-legales.html','/conditions.html','/confidentialite.html','/confirmer-abonnement.html','/desabonnement.html','/app.js','/new-year-countdown.js','/merci.js','/abonnement.js','/admin.js','/styles.css','/home-v3.css','/assets/favicon.svg','/assets/logo-efe.png','/assets/red-carpet-scene.svg']);
   if(!allowed.has(name)){res.writeHead(404);res.end('Page introuvable');return;}
   const resolved=path.resolve(root, '.'+name);
   if(!resolved.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}

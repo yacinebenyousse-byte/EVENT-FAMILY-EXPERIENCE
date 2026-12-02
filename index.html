@@ -13,8 +13,11 @@
   <link rel="stylesheet" href="home-v3.css" />
   <link rel="preload" as="image" href="assets/logo-efe.png" />
   <script src="app.js" defer></script>
+  <script type="module" src="new-year-countdown.js"></script>
 </head>
 <body>
+  <div class="red-velvet-ribbon" aria-hidden="true"></div>
+  <div class="new-year-fireworks" id="newYearFireworks" aria-hidden="true" hidden></div>
   <a class="skip-link" href="#main">Aller au contenu</a>
   <div class="announcement"><span class="announcement-star">✦</span> LE RENDEZ-VOUS DE FIN D’ANNÉE <span class="announcement-divider">/</span> 31 DÉC. 2026 — 02 JAN. 2027 <span class="announcement-star">✦</span></div>
   <header class="header" id="top">
@@ -100,9 +103,24 @@
             <h3>THE RED CARPET EXPERIENCE</h3>
             <p class="upcoming-date">31 décembre 2026 — 2 janvier 2027</p>
             <p class="upcoming-venue">Lieu communiqué ultérieurement</p>
-            <div class="countdown-placeholder" role="status">
-              <span class="countdown-mark" aria-hidden="true">◷</span>
-              <div><strong>Le compte à rebours arrive bientôt</strong><p>Il sera activé dès confirmation de l’horaire de l’événement.</p></div>
+            <div class="countdown-panel" id="newYearCountdown" role="timer" aria-live="off" data-image-src="" data-audio-src="">
+              <div class="countdown-date"><span aria-hidden="true">◷</span><strong>Minuit, heure de Paris</strong><small>01 janvier 2027 · Europe/Paris</small></div>
+              <div class="countdown-grid" aria-label="Compte à rebours jusqu’au Nouvel An">
+                <div><strong id="countdownDays">--</strong><small>JOURS</small></div>
+                <div><strong id="countdownHours">--</strong><small>HEURES</small></div>
+                <div><strong id="countdownMinutes">--</strong><small>MINUTES</small></div>
+                <div><strong id="countdownSeconds">--</strong><small>SECONDES</small></div>
+              </div>
+              <div class="new-year-state" id="newYearState" hidden>
+                <img id="newYearImage" alt="" hidden />
+                <strong>BONNE ANNÉE 2027</strong>
+              </div>
+              <audio id="newYearAudio" preload="none"></audio>
+              <div class="countdown-actions" aria-label="Contrôles sonores du Nouvel An">
+                <button type="button" id="enableNewYearSound">Activer le son du Nouvel An</button>
+                <button type="button" id="muteNewYearSound" aria-pressed="false" hidden>Couper le son</button>
+                <button type="button" id="replayNewYear" hidden>Voir l’animation</button>
+              </div>
             </div>
             <a class="text-link" href="#billetterie">RÉSERVER MA PLACE <span>↗</span></a>
           </div>
