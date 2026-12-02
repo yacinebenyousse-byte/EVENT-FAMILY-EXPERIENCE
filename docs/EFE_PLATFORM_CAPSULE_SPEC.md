@@ -65,3 +65,7 @@ Le module exclut les brouillons/archives, rejette les slugs et chemins d'image d
 - Pas de secrets, réservations, DB, PDF/QR ni médias privés dans Git. Les Codespaces publics doivent héberger le mode **démonstration** uniquement.
 - Chaque PR : `npm run check`, `npm test`, `git diff --check`, revue de non-régression, tests mobile, bilan **fait / testé / non testé / bloqué**.
 - Les fonctionnalités évoquées sont des **objectifs** ; seules les briques explicitement codées et testées peuvent être annoncées comme réalisées.
+
+## Validation continue du catalogue
+
+Le workflow **Node checks** a été intégré sur `main` via la PR #15. La PR de fondation #10 doit désormais être contrôlée par GitHub Actions (Node 22, `npm ci`, `npm run check`, `npm test`, diff et garde-fou des fichiers privés) avant revue et fusion. La PR #13 doit rester empilée sur cette fondation jusqu'à son intégration et être ensuite reciblée sur `main`. **Workflow Node checks intégré sur main**, mais la réussite d'un ancien test local ne remplace pas un contrôle CI frais sur chaque PR.
