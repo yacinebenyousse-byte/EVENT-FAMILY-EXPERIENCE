@@ -1,4 +1,4 @@
-:root { color-scheme: dark; --black:#07090c; --ink:#f1f1f3; --silver:#bec3ce; --pale:#e7e9ef; --muted:#a3a8b1; --line:rgba(207,215,226,.18); --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; }
+:root { color-scheme: dark; --black:#07090c; --ink:#f1f1f3; --silver:#bec3ce; --pale:#e7e9ef; --muted:#a3a8b1; --line:rgba(207,215,226,.18); --serif:Georgia,'Times New Roman',serif; --sans:system-ui,-apple-system,'Segoe UI',sans-serif; }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth; scroll-padding-top:95px}
 body {margin:0; background:var(--black); color:var(--ink); font-family:var(--sans); font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased}
