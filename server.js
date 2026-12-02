@@ -119,8 +119,11 @@ function safeWebhookErrorCode(error){
 }
 
 app.use(express.json({limit:'16kb'}));
-const publicFiles=['index.html','merci.html','confirmer-abonnement.html','desabonnement.html','abonnement.js','mentions-legales.html','confidentialite.html','conditions.html','admin.html','styles.css','app.js','merci.js','admin.js','email-preview.css','event.html','event.js','event.css','admin-events.js','admin-events.css'];
+const publicFiles=['efe-home.html','efe-events.html','efe-site.css','efe-site.js','index.html','merci.html','confirmer-abonnement.html','desabonnement.html','abonnement.js','mentions-legales.html','confidentialite.html','conditions.html','admin.html','styles.css','app.js','merci.js','admin.js','email-preview.css','event.html','event.js','event.css','admin-events.js','admin-events.css'];
 app.get('/',(_,res)=>res.sendFile(path.join(root,'index.html')));
+// EFE platform preview routes: keep / reserved for the Red Carpet until PR #3 is integrated.
+app.get('/maison-efe',(_,res)=>res.sendFile(path.join(root,'efe-home.html')));
+app.get('/evenements',(_,res)=>res.sendFile(path.join(root,'efe-events.html')));
 app.get('/evenements/:slug',(_,res)=>res.sendFile(path.join(root,'event.html')));
 for(const f of publicFiles){app.get('/'+f,(_,res)=>res.sendFile(path.join(root,f)));}
 app.use('/assets',express.static(path.join(root,'assets'),{dotfiles:'deny',index:false}));
