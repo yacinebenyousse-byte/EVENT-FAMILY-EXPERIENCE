@@ -30,6 +30,20 @@ body { background: #08090b; }
   box-shadow: 4px 0 18px rgba(147, 19, 38, .24), inset -2px 0 5px rgba(255,255,255,.07);
   opacity: .92;
 }
+/* Mirrored velvet ribbon on the right, matching the left side exactly. */
+.red-velvet-ribbon::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  pointer-events: none;
+  background: inherit;
+  border-right: 1px solid rgba(255, 211, 211, .16);
+  box-shadow: inherit;
+  transform: scaleX(-1);
+}
 .announcement { color: #c6cbd2; background: #101216; border-bottom: 1px solid rgba(195, 201, 210, .16); }
 .header {
   position: sticky;
@@ -347,6 +361,7 @@ html.reveal-ready .reveal-item.is-visible { opacity: 1; transform: translateY(0)
 @media (max-width: 540px) {
   .nav-links { background: rgba(10, 11, 13, .98); border-bottom-color: rgba(195, 201, 210, .2); }
   .red-velvet-ribbon { width: 5px; box-shadow: 2px 0 10px rgba(147, 19, 38, .22); }
+  .red-velvet-ribbon::after { width: 5px; box-shadow: 2px 0 10px rgba(147, 19, 38, .22); }
   .countdown-panel { padding: 14px 12px; }
   .countdown-grid { gap: 4px; }
   .countdown-grid > div { min-height: 58px; }
