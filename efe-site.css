@@ -164,3 +164,7 @@ h2 {font-family:var(--serif); font-size:clamp(37px,4.2vw,65px); line-height:1.18
   .demo-detail-hero {overflow-wrap:anywhere}
   .demo-detail-highlights {padding-block:70px}
 }
+
+/* PREVIEW BADGE FOR SAMPLE CALENDAR: visible only when the isolated demo API is used */
+.efe-demo-mode .event-tile {position:relative}
+.efe-demo-mode .event-tile::before {content:"PRÉVISUALISATION";position:absolute;top:12px;right:12px;z-index:3;font-size:9px;letter-spacing:.13em;font-weight:800;padding:6px 9px;background:rgba(7,11,17,.83);color:#e8ecf3;border:1px solid rgba(230,235,243,.33);pointer-events:none}
