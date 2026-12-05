@@ -45,7 +45,7 @@ http.createServer(async(req,res)=>{
   try{
     if(!(await stat(file)).isFile())throw Error('not a file');
     const mime=types[path.extname(file)]||'application/octet-stream';
-    res.writeHead(200,{...headers,'Content-Type':mime,'Content-Security-Policy':"default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'"});
+    res.writeHead(200,{...headers,'Content-Type':mime,'Content-Security-Policy':"default-src 'self'; img-src 'self' https://images.unsplash.com; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'"});
     res.end(req.method==='HEAD'?'':await readFile(file));
   }catch{res.writeHead(404,headers);res.end('Page introuvable');}
 }).listen(port,()=>console.log(`Prévisualisation EFE officielle (sans données ni paiement) : http://localhost:${port}`));
