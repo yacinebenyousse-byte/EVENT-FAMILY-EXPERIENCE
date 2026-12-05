@@ -115,6 +115,18 @@ test('standalone EFE demo never serves admin, backend, or real events',async()=>
     assert.match(carpetHtml,/id="newYearCountdown"/);
     assert.ok(carpetHtml.includes('src="/app.js"'));
     assert.ok(carpetHtml.includes('src="/new-year-countdown.js"'));
+    const cssResponse=await fetch(baseUrl+'/efe-site.css');
+    assert.equal(cssResponse.status,200);
+    assert.match(cssResponse.headers.get('content-security-policy')||'',/img-src 'self' https:\/\/images\.unsplash\.com/);
+    const cssText=await cssResponse.text();
+    for(const photoId of [
+      'photo-1755893470092-3296e69da264',
+      'photo-1778088167513-1daa051c8b30',
+      'photo-1606104255713-cd96d1f41c28',
+      'photo-1788290486921-99c08d465e13',
+      'photo-1780593116478-c46838f86523',
+    ])assert.ok(cssText.includes(photoId),'Missing real Unsplash photograph '+photoId);
+    assert.ok(cssText.includes('event-poster-the-red-carpet-experience'));
     assert.equal((await fetch(baseUrl+'/home-v3.css')).status,200);
     assert.equal((await fetch(baseUrl+'/app.js')).status,200);
     assert.equal((await fetch(baseUrl+'/assets/red-carpet-scene.svg')).status,200);
