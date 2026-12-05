@@ -39,6 +39,8 @@ test('EFE pages preserve the existing booking route while adding the brand house
   assert.match(server,/app\.get\('\/maison-efe'/);
   assert.match(server,/app\.get\('\/evenements'/);
   assert.match(server,/app\.get\('\/evenements\/:slug'/);
+  assert.match(server,/app\.get\('\/evenements\/the-red-carpet-experience'/);
+  assert.match(server,/app\.get\('\/',\(_,res\)=>res\.sendFile\(path\.join\(root,'efe-home\.html'\)\)\)/);
   assert.match(server,/app\.get\('\/'/);
   const home=await readFile(path.join(root,'efe-home.html'),'utf8');
   const catalog=await readFile(path.join(root,'efe-events.html'),'utf8');
@@ -75,12 +77,28 @@ test('standalone EFE demo never serves admin, backend, or real events',async()=>
     const catalog=await fetch(baseUrl+'/api/events');
     assert.equal(catalog.status,200);
     assert.equal(catalog.headers.get('x-efe-demo'),'true');
-    assert.deepEqual(await catalog.json(),[]);
+    const sample=await catalog.json();
+    assert.equal(sample.length,1);
+    assert.equal(sample[0].slug,'the-red-carpet-experience');
+    assert.match(sample[0].summary,/Aperçu/);
+    assert.equal(sample[0].venueLabel,'Lieu à confirmer');
+    assert.doesNotMatch(JSON.stringify(sample),/guest@example|stripe|capacity|private/i);
+    const carpet=await fetch(baseUrl+'/evenements/the-red-carpet-experience');
+    assert.equal(carpet.status,200);
+    const carpetHtml=await carpet.text();
+    assert.match(carpetHtml,/id="bookingForm"/);
+    assert.match(carpetHtml,/id="newYearCountdown"/);
+    assert.match(carpetHtml,/src="\\/app.js"/);
+    assert.match(carpetHtml,/src="\\/new-year-countdown.js"/);
+    assert.equal((await fetch(baseUrl+'/home-v3.css')).status,200);
+    assert.equal((await fetch(baseUrl+'/app.js')).status,200);
+    assert.equal((await fetch(baseUrl+'/assets/red-carpet-scene.svg')).status,200);
     const cfg=await fetch(baseUrl+'/api/config');
     assert.equal((await cfg.json()).paymentsEnabled,false);
     assert.equal((await fetch(baseUrl+'/api/checkout')).status,503);
     assert.equal((await fetch(baseUrl+'/admin.html')).status,404);
     assert.equal((await fetch(baseUrl+'/server.js')).status,404);
+    assert.equal((await fetch(baseUrl+'/booking.db')).status,404);
   }finally{
     if(child.exitCode===null){
       const ended=new Promise(resolve=>child.once('exit',resolve));
