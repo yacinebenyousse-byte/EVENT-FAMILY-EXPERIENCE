@@ -106,7 +106,8 @@ async function startEfeSite() {
       response = await fetch('/api/events', { cache: 'no-store', signal: controller.signal, credentials: 'same-origin' });
     } finally { clearTimeout(timeout); }
     if (response.headers.get('x-efe-demo') === 'true') {
-      const banner = element('div', 'demo-banner', 'ÉVÉNEMENTS FICTIFS POUR VISUALISATION — AUCUNE RÉSERVATION NI AUCUN PAIEMENT');
+      document.body.classList.add('efe-demo-mode');
+      const banner = element('div', 'demo-banner', 'CALENDRIER DÉMONSTRATIF 2027 — CONCEPTS FICTIFS HORS RED CARPET — AUCUNE VENTE');
       document.body.insertBefore(banner, document.body.firstChild);
     }
     if (!response.ok) throw new Error('Public event catalog unavailable');
