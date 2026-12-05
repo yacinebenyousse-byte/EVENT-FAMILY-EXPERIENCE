@@ -78,9 +78,28 @@ test('standalone EFE demo never serves admin, backend, or real events',async()=>
     assert.equal(catalog.status,200);
     assert.equal(catalog.headers.get('x-efe-demo'),'true');
     const sample=await catalog.json();
-    assert.equal(sample.length,1);
+    assert.equal(sample.length,5);
     assert.equal(sample[0].slug,'the-red-carpet-experience');
-    assert.match(sample[0].summary,/Aperçu/);
+    assert.match(sample[0].summary,/Trois jours/);
+    assert.deepEqual(sample.map(event=>event.slug),[
+      'the-red-carpet-experience','midnight-masquerade','eclat-d-ete',
+      'les-jardins-secrets','silver-gala',
+    ]);
+    assert.ok(sample.every(event=>event.venueLabel==='Lieu à confirmer'));
+    const fictional=await fetch(baseUrl+'/evenements/les-jardins-secrets');
+    assert.equal(fictional.status,200);
+    const fictionalHtml=await fictional.text();
+    assert.match(fictionalHtml,/MAQUETTE FICTIVE 2027/);
+    assert.doesNotMatch(fictionalHtml,/id="bookingForm"/);
+    const detail=await fetch(baseUrl+'/api/demo/events/les-jardins-secrets');
+    assert.equal(detail.status,200);
+    assert.equal(detail.headers.get('x-efe-demo'),'true');
+    const data=await detail.json();
+    assert.equal(data.demo,true);
+    assert.equal(data.paymentsEnabled,false);
+    assert.equal(data.venueLabel,'Lieu à confirmer');
+    assert.equal((await fetch(baseUrl+'/api/demo/events/inconnu')).status,404);
+    assert.equal((await fetch(baseUrl+'/evenements/inconnu')).status,404);
     assert.equal(sample[0].venueLabel,'Lieu à confirmer');
     assert.doesNotMatch(JSON.stringify(sample),/guest@example|stripe|capacity|private/i);
     const carpet=await fetch(baseUrl+'/evenements/the-red-carpet-experience');
