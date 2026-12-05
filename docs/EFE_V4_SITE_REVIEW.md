@@ -44,3 +44,19 @@ Ouvrir **le port 3001** dans Codespaces. Accueil `/`, catalogue `/evenements`, p
 - Réservation par événement, confirmation, capacité 30 si validée, invitations enveloppe EFE, hébergements, allergies et contrôle QR mobile de bout en bout.
 - Capsules média : stockage cloud privé, droits image, publication par l'équipe et conservation.
 - Domaine, hébergement, RGPD/CGV, tests complets et go/no-go d'ouverture.
+
+## Calendrier 2027 — exemples de démonstration
+
+Le port `3001` présente **cinq fiches visuelles**, réparties entre le passage à l'année 2027, le printemps, l'été et l'automne/hiver. Elles **ne sont pas des annonces commerciales**, ne correspondent à **aucune réservation réelle** et ne sont **jamais enregistrées dans la base**.
+
+| Fenêtre de présentation | Concept affiché | Statut |
+| --- | --- | --- |
+| 31 décembre 2026 – 2 janvier 2027 | **THE RED CARPET EXPERIENCE** | Projet historique de l'organisateur, dates/lieu/conditions à confirmer ; vitrine LVL3 conservée |
+| 20 mars 2027 | **MIDNIGHT MASQUERADE** | Concept fictif de bal masqué |
+| 26 juin 2027 | **ÉCLAT D’ÉTÉ** | Concept fictif de soirée estivale blanc & argent |
+| 18 septembre 2027 | **LES JARDINS SECRETS** | Concept fictif immersif |
+| 27 novembre 2027 | **SILVER GALA** | Concept fictif de gala |
+
+Le **serveur de prévisualisation uniquement** importe `lib/efe-demo-events.js` pour alimenter `GET /api/events` avec des cartes **simulées** et `GET /api/demo/events/:slug` avec des détails fictifs. L'interface ajoute un bandeau de démonstration et la mention « prévisualisation » sur les cartes. Les quatre nouveaux concepts disposent d'une page de détail sans paiement : `efe-sample-event.html` / `efe-sample-event.js`. Red Carpet renvoie vers sa vraie vitrine LVL3, toujours avec paiement désactivé sur le port 3001.
+
+Le backend réel `server.js` **n'importe jamais** ces événements fictifs : le véritable `GET /api/events` ne publie que les lignes SQLite `published` autorisées par le flag. Ne jamais copier les fixtures de démonstration dans la base, ni présenter leurs dates, prestations ou lieux comme confirmés. Pour retirer tous les exemples, arrêter le serveur de démo : ils n'existent pas dans l'administration réelle.
