@@ -40,7 +40,7 @@ test('EFE pages preserve the existing booking route while adding the brand house
   assert.match(server,/app\.get\('\/evenements'/);
   assert.match(server,/app\.get\('\/evenements\/:slug'/);
   assert.match(server,/app\.get\('\/evenements\/the-red-carpet-experience'/);
-  assert.match(server,/app\.get\('\/',\(_,res\)=>res\.sendFile\(path\.join\(root,'efe-home\.html'\)\)\)/);
+  assert.ok(server.includes("app.get('/',(_,res)=>res.sendFile(path.join(root,'efe-home.html')))"));
   assert.match(server,/app\.get\('\/'/);
   const home=await readFile(path.join(root,'efe-home.html'),'utf8');
   const catalog=await readFile(path.join(root,'efe-events.html'),'utf8');
@@ -88,8 +88,8 @@ test('standalone EFE demo never serves admin, backend, or real events',async()=>
     const carpetHtml=await carpet.text();
     assert.match(carpetHtml,/id="bookingForm"/);
     assert.match(carpetHtml,/id="newYearCountdown"/);
-    assert.match(carpetHtml,/src="\\/app.js"/);
-    assert.match(carpetHtml,/src="\\/new-year-countdown.js"/);
+    assert.ok(carpetHtml.includes('src="/app.js"'));
+    assert.ok(carpetHtml.includes('src="/new-year-countdown.js"'));
     assert.equal((await fetch(baseUrl+'/home-v3.css')).status,200);
     assert.equal((await fetch(baseUrl+'/app.js')).status,200);
     assert.equal((await fetch(baseUrl+'/assets/red-carpet-scene.svg')).status,200);
