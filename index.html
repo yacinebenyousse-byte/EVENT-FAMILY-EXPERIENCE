@@ -3,16 +3,21 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#080709" />
+  <meta name="theme-color" content="#08090b" />
   <meta name="description" content="THE RED CARPET EXPERIENCE par EVENT FAMILY EXPERIENCE : un rendez-vous de trois jours, du 31 décembre 2026 au 2 janvier 2027. Découvrez l'événement et la billetterie." />
   <meta property="og:title" content="THE RED CARPET EXPERIENCE — EVENT FAMILY EXPERIENCE" />
   <meta property="og:description" content="Trois jours. Une expérience. Du 31 décembre 2026 au 2 janvier 2027." />
   <title>THE RED CARPET EXPERIENCE | EVENT FAMILY EXPERIENCE</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="home-v3.css" />
+  <link rel="preload" as="image" href="assets/logo-efe.png" />
   <script src="app.js" defer></script>
+  <script type="module" src="new-year-countdown.js"></script>
 </head>
 <body>
+  <div class="red-velvet-ribbon" aria-hidden="true"></div>
+  <div class="new-year-fireworks" id="newYearFireworks" aria-hidden="true" hidden></div>
   <a class="skip-link" href="#main">Aller au contenu</a>
   <div class="announcement"><span class="announcement-star">✦</span> LE RENDEZ-VOUS DE FIN D’ANNÉE <span class="announcement-divider">/</span> 31 DÉC. 2026 — 02 JAN. 2027 <span class="announcement-star">✦</span></div>
   <header class="header" id="top">
@@ -23,11 +28,11 @@
       </a>
       <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu"><span></span><span></span></button>
       <nav class="nav-links" id="mainNav" aria-label="Navigation principale">
-        <a href="#experience">L’expérience</a>
-        <a href="#informations">Informations</a>
+        <a href="#top">Accueil</a>
+        <a href="#evenements">Événements</a>
         <a href="#galerie">Galerie</a>
-        <a href="#faq">FAQ</a>
-        <a href="#billetterie" class="nav-cta">BILLETTERIE <span aria-hidden="true">↗</span></a>
+        <a href="#contact">Contact</a>
+        <a href="#billetterie" class="nav-cta">Réservation <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -43,7 +48,7 @@
         <p class="hero-subtitle">THREE DAYS. ONE ICONIC EXPERIENCE.</p>
         <p class="hero-description">L’événement qui donne à votre fin d’année<br class="desktop-only" /> une toute autre dimension.</p>
         <div class="hero-buttons">
-          <a href="#billetterie" class="btn btn-gold">Découvrir la billetterie <span>↗</span></a>
+          <a href="#billetterie" class="btn btn-gold">Réserver ma place <span>↗</span></a>
           <a href="#experience" class="btn btn-outline">Explorer l’événement <span>↓</span></a>
         </div>
       </div>
@@ -60,12 +65,68 @@
       </div>
     </section>
 
+    <section id="about" class="section about-section container">
+      <div class="about-mark"><img src="assets/logo-efe.png" alt="Logo EVENT FAMILY EXPERIENCE" width="1254" height="1254" /></div>
+      <div class="about-copy">
+        <div class="eyebrow">01 <span>—</span> QUI SOMMES-NOUS ?</div>
+        <h2>Là où chaque rencontre devient une histoire.</h2>
+        <p>Chaque grande histoire commence par une porte qui s'ouvre.</p>
+        <p>Imaginez les lumières d'une demeure d'exception, la musique qui s'élève et cette impression rare d'entrer dans un lieu où chaque détail a été pensé pour vous.</p>
+        <p>Derrière cette porte, il y a plus qu'un événement : la promesse d'un instant à vivre pleinement.</p>
+        <p>C'est cette vision qui anime EVENT FAMILY EXPERIENCE.</p>
+        <p>Nous croyons que l'art de recevoir réunit la beauté d'une atmosphère, la rigueur d'une organisation soignée et, surtout, la chaleur des liens humains.</p>
+        <p>Chaque rencontre mérite une attention sincère. Chaque célébration mérite une émotion qui lui ressemble.</p>
+        <p>Notre signature tient en trois mots :</p>
+        <p class="about-signature">PRESTIGE <span>·</span> EXCELLENCE <span>·</span> CONVIVIALITÉ</p>
+        <p>Le prestige qui émerveille, l'excellence qui se révèle dans les moindres détails et la convivialité qui transforme une soirée en souvenir partagé.</p>
+        <p>Parce que le véritable privilège n'est pas seulement d'assister à un moment d'exception. C'est de s'y sentir pleinement à sa place.</p>
+      </div>
+    </section>
+
     <section id="experience" class="section intro-section container">
       <div class="intro-visual"><div class="intro-visual-inner"><span class="diamond top">✦</span><div class="visual-roman">I<span>·</span>II<span>·</span>III</div><span class="visual-label">A THREE-DAY EXPERIENCE</span><span class="diamond bottom">✦</span></div><span class="visual-corner tl"></span><span class="visual-corner tr"></span><span class="visual-corner bl"></span><span class="visual-corner br"></span></div>
       <div class="intro-copy"><div class="eyebrow">01 <span>—</span> L’EXPÉRIENCE</div><h2>Certains moments<br/>méritent <em>le tapis rouge.</em></h2><p>THE RED CARPET EXPERIENCE est le premier événement signé <strong>EVENT FAMILY EXPERIENCE.</strong> Un rendez-vous imaginé autour de l’élégance et de l’univers Hollywood Luxury.</p><p>Du 31 décembre au 2 janvier, votre billet vous ouvre les portes des <strong>trois journées</strong> de l’événement. Le programme détaillé sera dévoilé prochainement.</p><a class="text-link" href="#informations">VOIR LES INFORMATIONS <span>↗</span></a></div>
     </section>
 
     <section class="quote-strip"><span aria-hidden="true">✧</span><p>STEP INTO THE SPOTLIGHT</p><span aria-hidden="true">✧</span></section>
+
+    <section id="evenements" class="section upcoming-section">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">02 <span>—</span> À VENIR</div><h2>Les prochains<br/><em>rendez-vous.</em></h2></div>
+          <p>Retrouvez ici les prochaines expériences EVENT FAMILY EXPERIENCE.</p>
+        </div>
+        <article class="upcoming-card">
+          <div class="upcoming-art" aria-hidden="true"><span>THE</span><strong>RED<br/>CARPET</strong><small>EXPERIENCE</small></div>
+          <div class="upcoming-details">
+            <span class="upcoming-kicker">L’EXPÉRIENCE SIGNATURE</span>
+            <h3>THE RED CARPET EXPERIENCE</h3>
+            <p class="upcoming-date">31 décembre 2026 — 2 janvier 2027</p>
+            <p class="upcoming-venue">Lieu communiqué ultérieurement</p>
+            <div class="countdown-panel" id="newYearCountdown" role="timer" aria-live="off" data-image-src="" data-audio-src="">
+              <div class="countdown-date"><span aria-hidden="true">◷</span><strong>Minuit, heure de Paris</strong><small>01 janvier 2027 · Europe/Paris</small></div>
+              <div class="countdown-grid" aria-label="Compte à rebours jusqu’au Nouvel An">
+                <div><strong id="countdownDays">--</strong><small>JOURS</small></div>
+                <div><strong id="countdownHours">--</strong><small>HEURES</small></div>
+                <div><strong id="countdownMinutes">--</strong><small>MINUTES</small></div>
+                <div><strong id="countdownSeconds">--</strong><small>SECONDES</small></div>
+              </div>
+              <div class="new-year-state" id="newYearState" hidden>
+                <img id="newYearImage" alt="" hidden />
+                <strong>BONNE ANNÉE 2027</strong>
+              </div>
+              <audio id="newYearAudio" preload="none"></audio>
+              <div class="countdown-actions" aria-label="Contrôles sonores du Nouvel An">
+                <button type="button" id="enableNewYearSound">Activer le son du Nouvel An</button>
+                <button type="button" id="muteNewYearSound" aria-pressed="false" hidden>Couper le son</button>
+                <button type="button" id="replayNewYear" hidden>Voir l’animation</button>
+              </div>
+            </div>
+            <a class="text-link" href="#billetterie">RÉSERVER MA PLACE <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section id="informations" class="section information-section">
       <div class="container"><div class="section-head"><div><div class="eyebrow">02 <span>—</span> LES ESSENTIELS</div><h2>Trois jours.<br/><em>Votre expérience.</em></h2></div><p>Tout ce qu’il faut savoir avant de préparer votre venue.</p></div>
@@ -106,11 +167,28 @@
       </div>
     </section>
 
-    <section id="galerie" class="section gallery-section container"><div class="section-head"><div><div class="eyebrow">04 <span>—</span> UNIVERS & GALERIE</div><h2>L’univers <em>Event Family.</em></h2></div><p>Une direction artistique inspirée des nuits de gala, du glamour et du tapis rouge.</p></div><div class="gallery-grid"><div class="gallery-tile gallery-one"><div class="gallery-placeholder"><span>✦</span><strong>THE SPOTLIGHT</strong><small>HOLLYWOOD LUXURY</small></div></div><div class="gallery-tile gallery-two"><div class="gallery-placeholder"><span>◇</span><strong>THE DETAILS</strong><small>BLACK • GOLD • RED</small></div></div><div class="gallery-tile gallery-three"><div class="gallery-placeholder"><span>✧</span><strong>THE MOMENT</strong><small>RED CARPET ATMOSPHERE</small></div></div></div><p class="gallery-note">Visuels d’ambiance conceptuels. Les photos et vidéos des événements pourront être ajoutées ici.</p></section>
+    <section id="galerie" class="section gallery-section container">
+      <div class="section-head">
+        <div><div class="eyebrow">04 <span>—</span> UNIVERS & GALERIE</div><h2>L’univers <em>Event Family.</em></h2></div>
+        <p>Une direction artistique inspirée des nuits de gala, du glamour et du tapis rouge.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-tile gallery-one"><div class="gallery-placeholder"><span>✦</span><strong>THE SPOTLIGHT</strong><small>HOLLYWOOD LUXURY</small></div></div>
+        <div class="gallery-tile gallery-two"><div class="gallery-placeholder"><span>◇</span><strong>THE DETAILS</strong><small>BLACK • SILVER • CHROME</small></div></div>
+        <div class="gallery-tile gallery-three"><div class="gallery-placeholder"><span>✧</span><strong>THE MOMENT</strong><small>RED CARPET ATMOSPHERE</small></div></div>
+      </div>
+      <p class="gallery-note">Visuels d’ambiance conceptuels. Les photos et vidéos des événements pourront être ajoutées ici.</p>
+    </section>
 
     <section id="faq" class="section faq-section"><div class="container faq-grid"><div><div class="eyebrow">05 <span>—</span> QUESTIONS FRÉQUENTES</div><h2>Tout savoir<br/><em>avant le grand soir.</em></h2><p class="faq-intro">Les informations encore non confirmées sont indiquées comme telles.</p></div><div class="faq-list"><details><summary>Un billet donne-t-il accès aux trois jours ? <span>+</span></summary><p>Oui. Chaque billet nominatif est valable du 31 décembre 2026 au 2 janvier 2027.</p></details><details><summary>Puis-je réserver plusieurs places ? <span>+</span></summary><p>Oui, une même réservation peut comprendre de 1 à 4 participants. Les noms de chaque participant sont demandés.</p></details><details><summary>Comment recevrai-je les billets ? <span>+</span></summary><p>Après confirmation du paiement, les QR codes nominatifs s’affichent sur la page de confirmation (dans le navigateur ayant réservé) et sont envoyés au réservataire par e-mail. Chaque participant ayant précisé une adresse distincte reçoit aussi ses propres billets par e-mail.</p></details><details><summary>Comment être informé des prochaines soirées ? <span>+</span></summary><p>Lors de l’achat, cochez librement la case pour recevoir nos invitations et confirmez ensuite votre abonnement par e-mail. Vos billets restent valables même si vous ne vous abonnez pas. Vous pourrez vous désabonner à tout moment.</p></details><details><summary>Où aura lieu l’événement ? <span>+</span></summary><p>Le lieu n’a pas encore été défini. Il sera indiqué ici lorsqu’il sera confirmé.</p></details><details><summary>Quels seront les horaires et le programme ? <span>+</span></summary><p>Les horaires et la programmation détaillée restent à annoncer.</p></details><details><summary>Quelles sont les conditions d’annulation ? <span>+</span></summary><p>Les conditions de vente et les modalités d’annulation devront être finalisées par l’organisateur avant l’ouverture des paiements.</p></details></div></div></section>
 
     <section class="end-banner"><div class="container"><span>THE COUNTDOWN TO SOMETHING EXTRAORDINARY</span><h2>Le tapis rouge<br/><em>vous attend.</em></h2><a href="#billetterie" class="btn btn-gold">PRÉPARER MA RÉSERVATION <span>↗</span></a></div></section>
+    <section id="contact" class="contact-section section">
+      <div class="container contact-inner">
+        <div><div class="eyebrow">CONTACT <span>—</span> EVENT FAMILY EXPERIENCE</div><h2>Une question ?<br/><em>Restons en contact.</em></h2></div>
+        <p>Les coordonnées officielles seront publiées ici dès leur validation par l’organisateur.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="footer"><div class="container"><div class="footer-main"><div><div class="footer-brand"><img class="footer-logo" src="assets/logo-efe.png" alt="" width="48" height="48" /><span class="footer-brand-text">EVENT FAMILY<span>EXPERIENCE</span></span></div><p>Des expériences pensées pour laisser une empreinte.</p></div><div><strong>EXPLORER</strong><a href="#experience">L’expérience</a><a href="#informations">Informations</a><a href="#billetterie">Billetterie</a></div><div><strong>INFORMATIONS</strong><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="conditions.html">Conditions de vente</a></div></div><div class="footer-bottom"><span>© <span id="copyrightYear">2026</span> EVENT FAMILY EXPERIENCE</span><span>THE RED CARPET EXPERIENCE · 31.12.26 — 02.01.27</span><a href="#top">RETOUR EN HAUT ↑</a></div></div></footer>
