@@ -46,6 +46,12 @@ test('EFE pages preserve the existing booking route while adding the brand house
   const catalog=await readFile(path.join(root,'efe-events.html'),'utf8');
   assert.match(home,/data-efe-page="home"/);
   assert.match(catalog,/data-efe-page="catalog"/);
+  // efe-site.js exports ES module functions. Classic scripts silently leave
+  // the event list stuck at "Chargement..." with Unexpected token 'export'.
+  for(const page of [home,catalog]){
+    assert.match(page,/<script\s+type="module"\s+src="\/efe-site\.js"><\/script>/);
+    assert.doesNotMatch(page,/<script\s+src="\/efe-site\.js"\s+defer><\/script>/);
+  }
   assert.doesNotMatch(home,/Stripe Checkout|billet confirmé/i);
 });
 
