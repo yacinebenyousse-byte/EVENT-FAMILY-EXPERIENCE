@@ -18,6 +18,7 @@ import {NOTIFICATION_EVENTS,NOTIFICATION_ROLES,getNotificationSettings,saveNotif
 import {isLocalStripeSandboxAllowed,isTicketSecretReady} from './lib/payment-mode.js';
 import {db} from './lib/storage.js';
 import {eventSchemaReady,listEvents,getEvent,getEventByOrder,getEventCategories,publicEvent,createEvent,updateEvent,duplicateEvent,archiveEvent,createTicketCategory,updateTicketCategory,getEventCapacityStats,validateEventBooking,insertEventOrder,createRoom,setRoomNightCapacity,assignRoom,cancelRoomAssignment,readEventPreferences,getMealCounts,getEventNotificationRecipients,setEventNotificationRecipients,organizerReservationSummary} from './lib/event-engine.js';
+import {buildPublicEventCatalog} from './lib/public-event-catalog.js';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const app=express();
@@ -125,6 +126,11 @@ for(const f of publicFiles){app.get('/'+f,(_,res)=>res.sendFile(path.join(root,f
 app.use('/assets',express.static(path.join(root,'assets'),{dotfiles:'deny',index:false}));
 app.get('/api/config',(_,res)=>res.set('Cache-Control','no-store').json({paymentsEnabled:configured()&&!(process.env.EFE_MULTI_EVENT_ENABLED==='true'&&eventSchemaReady(db)),event:EVENT.name,unitAmount:EVENT.priceCents,currency:EVENT.currency,capacity:getCapacityStats().capacity,available:getCapacityStats().availableTickets,firstDay:EVENT.firstDay,lastDay:EVENT.lastDay}));
 app.get('/api/health',(_,res)=>res.json({status:'ok',paymentsEnabled:configured()}));
+app.get('/api/events',(req,res)=>{
+  res.set('Cache-Control','no-store');
+  if(process.env.EFE_MULTI_EVENT_ENABLED!=='true'||!eventSchemaReady(db))return res.status(503).json({error:'The public event catalog is unavailable.'});
+  return res.json(buildPublicEventCatalog(listEvents(db)));
+});
 app.get('/api/events/:slug',(req,res)=>{if(process.env.EFE_MULTI_EVENT_ENABLED!=='true'||!eventSchemaReady(db))return res.status(404).json({error:'Event pages are not enabled.'});const event=publicEvent(db,req.params.slug);return event?res.set('Cache-Control','no-store').json({...event,paymentsEnabled:configuredForEvent(getEvent(db,event.id))}):res.status(404).json({error:'Event not found.'});});
 
 function requireEventSchema(req,res,next){if(process.env.EFE_MULTI_EVENT_ENABLED!=='true'||!eventSchemaReady(db))return res.status(503).json({error:'The multi-event module is not enabled or migrated.'});next();}

@@ -13,7 +13,7 @@
     "reconcile:paid:dry-run": "node scripts/reconcile-paid-reservation.js",
     "migrate:events:copy": "node scripts/migrate-events-copy.js",
     "test": "node --test tests/*.test.js",
-    "check": "node --check server.js && node --check demo-server.mjs && node --check scripts/reconcile-paid-reservation.js && node --check scripts/migrate-events-copy.js && node --check lib/reconciliation.js && node --check app.js && node --check new-year-countdown.js && node --check admin.js && node --check admin-events.js && node --check event.js && node --check lib/core.js && node --check lib/payment-mode.js && node --check lib/storage.js && node --check lib/payments.js && node --check lib/notifications.js && node --check lib/export.js && node --check lib/tickets.js && node --check lib/audience.js && node --check lib/event-engine.js && node --check merci.js && node --check abonnement.js"
+    "check": "node --check server.js && node --check demo-server.mjs && node --check scripts/reconcile-paid-reservation.js && node --check scripts/migrate-events-copy.js && node --check lib/reconciliation.js && node --check app.js && node --check new-year-countdown.js && node --check admin.js && node --check admin-events.js && node --check event.js && node --check lib/core.js && node --check lib/payment-mode.js && node --check lib/storage.js && node --check lib/payments.js && node --check lib/notifications.js && node --check lib/export.js && node --check lib/tickets.js && node --check lib/audience.js && node --check lib/event-engine.js && node --check lib/public-event-catalog.js && node --check merci.js && node --check abonnement.js"
   },
   "dependencies": {
     "dotenv": "^16.4.5",
