@@ -55,7 +55,13 @@ function eventCard(event) {
     image.alt = '';
     image.loading = 'lazy';
     poster.append(image);
-  } else poster.append(element('span', 'event-tile-seal', 'EFE'));
+  } else {
+    const knownVisuals = new Set(['midnight-masquerade', 'eclat-d-ete', 'les-jardins-secrets', 'silver-gala']);
+    if (knownVisuals.has(event.slug)) poster.classList.add('event-poster-' + event.slug);
+    poster.append(element('span', 'event-poster-kicker', 'EVENT FAMILY EXPERIENCE'));
+    poster.append(element('strong', 'event-poster-name', event.name));
+    poster.append(element('span', 'event-poster-ornament', '✦'));
+  }
 
   const content = element('div', 'event-tile-content');
   content.append(element('span', 'event-stage', stageLabels[event.stage]));
@@ -100,7 +106,7 @@ async function startEfeSite() {
       response = await fetch('/api/events', { cache: 'no-store', signal: controller.signal, credentials: 'same-origin' });
     } finally { clearTimeout(timeout); }
     if (response.headers.get('x-efe-demo') === 'true') {
-      const banner = element('div', 'demo-banner', 'APERÇU DE TRAVAIL — AUCUNE RÉSERVATION NI AUCUN PAIEMENT');
+      const banner = element('div', 'demo-banner', 'ÉVÉNEMENTS FICTIFS POUR VISUALISATION — AUCUNE RÉSERVATION NI AUCUN PAIEMENT');
       document.body.insertBefore(banner, document.body.firstChild);
     }
     if (!response.ok) throw new Error('Public event catalog unavailable');
