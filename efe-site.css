@@ -168,3 +168,62 @@ h2 {font-family:var(--serif); font-size:clamp(37px,4.2vw,65px); line-height:1.18
 /* PREVIEW BADGE FOR SAMPLE CALENDAR: visible only when the isolated demo API is used */
 .efe-demo-mode .event-tile {position:relative}
 .efe-demo-mode .event-tile::before {content:"PRÉVISUALISATION";position:absolute;top:12px;right:12px;z-index:3;font-size:9px;letter-spacing:.13em;font-weight:800;padding:6px 9px;background:rgba(7,11,17,.83);color:#e8ecf3;border:1px solid rgba(230,235,243,.33);pointer-events:none}
+
+/* REAL PHOTOGRAPHY SOURCES — Unsplash original camera photographs, not AI art.
+   These are illustrative concepts ONLY, not locations/guests or events organized by EFE.
+   Source/creator/license record: docs/EFE_PREVIEW_PHOTO_CREDITS.md
+   External CDN limited to the EFE *demo* preview; self-host licensed copies before production. */
+.efe-demo-mode .event-tile-poster {
+  min-height:215px;
+  overflow:hidden;
+  background-size:cover;
+  background-position:center;
+  text-shadow:0 2px 18px rgba(0,0,0,.72);
+}
+.efe-demo-mode .event-tile-poster::after {z-index:2;border-color:rgba(255,255,255,.32)}
+.efe-demo-mode .event-poster-kicker,.efe-demo-mode .event-poster-name,.efe-demo-mode .event-poster-ornament {position:relative;z-index:3}
+.efe-demo-mode .event-poster-name {font-size:clamp(20px,2vw,29px);font-weight:500;max-width:320px}
+.efe-demo-mode .event-poster-kicker {color:#f5f5f7;letter-spacing:.17em;font-size:9px}
+.efe-demo-mode .event-poster-the-red-carpet-experience {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1755893470092-3296e69da264?auto=format&fit=crop&w=1400&q=78");
+  background-position:center 55%;
+}
+.efe-demo-mode .event-poster-midnight-masquerade {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1778088167513-1daa051c8b30?auto=format&fit=crop&w=1400&q=78");
+  background-position:center 46%;
+}
+.efe-demo-mode .event-poster-eclat-d-ete {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1606104255713-cd96d1f41c28?auto=format&fit=crop&w=1400&q=78");
+  background-position:center 49%;
+}
+.efe-demo-mode .event-poster-les-jardins-secrets {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1788290486921-99c08d465e13?auto=format&fit=crop&w=1400&q=78");
+  background-position:center 47%;
+}
+.efe-demo-mode .event-poster-silver-gala {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&w=1400&q=78");
+  background-position:center 55%;
+}
+.demo-detail-hero.theme-masquerade .demo-detail-art {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1778088167513-1daa051c8b30?auto=format&fit=crop&w=1400&q=78");
+  background-size:cover;
+  background-position:center;
+}
+.demo-detail-hero.theme-summer .demo-detail-art {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1606104255713-cd96d1f41c28?auto=format&fit=crop&w=1400&q=78");
+  background-size:cover;
+  background-position:center;
+}
+.demo-detail-hero.theme-gardens .demo-detail-art {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1788290486921-99c08d465e13?auto=format&fit=crop&w=1400&q=78");
+  background-size:cover;
+  background-position:center;
+}
+.demo-detail-hero.theme-silver .demo-detail-art {
+  background-image:linear-gradient(180deg,rgba(4,8,13,.20) 0%,rgba(4,7,12,.38) 46%,rgba(4,7,12,.73) 100%),url("https://images.unsplash.com/photo-1780593116478-c46838f86523?auto=format&fit=crop&w=1400&q=78");
+  background-size:cover;
+  background-position:center;
+}
+.demo-detail-art .demo-art-mark {text-shadow:0 2px 24px rgba(0,0,0,.8);color:rgba(255,255,255,.8);font-size:100px}
+.demo-detail-art .demo-art-top,.demo-detail-art .demo-art-bottom {text-shadow:0 2px 14px rgba(0,0,0,.92);color:#fff;font-weight:700}
+@media (max-width:530px) {.efe-demo-mode .event-tile-poster {min-height:188px}}
