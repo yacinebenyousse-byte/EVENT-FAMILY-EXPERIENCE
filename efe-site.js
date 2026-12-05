@@ -56,9 +56,9 @@ function eventCard(event) {
     image.loading = 'lazy';
     poster.append(image);
   } else {
-    const knownVisuals = new Set(['midnight-masquerade', 'eclat-d-ete', 'les-jardins-secrets', 'silver-gala']);
+    const knownVisuals = new Set(['the-red-carpet-experience', 'midnight-masquerade', 'eclat-d-ete', 'les-jardins-secrets', 'silver-gala']);
     if (knownVisuals.has(event.slug)) poster.classList.add('event-poster-' + event.slug);
-    poster.append(element('span', 'event-poster-kicker', 'EVENT FAMILY EXPERIENCE'));
+    poster.append(element('span', 'event-poster-kicker', 'PHOTOGRAPHIE D’AMBIANCE · CONCEPT'));
     poster.append(element('strong', 'event-poster-name', event.name));
     poster.append(element('span', 'event-poster-ornament', '✦'));
   }
