@@ -113,7 +113,7 @@ async function startEfeSite() {
     const cards = selectPublicEventCards(await response.json());
     const future = cards.filter(item => item.stage !== 'past');
     const past = cards.filter(item => item.stage === 'past');
-    renderEvents(homeRoot, future, { limit: 3, emptyText: 'Notre programme d’expériences sera annoncé ici après publication officielle.' });
+    renderEvents(homeRoot, future, { limit: 6, emptyText: 'Notre programme d’expériences sera annoncé ici après publication officielle.' });
     renderEvents(upcomingRoot, future, { emptyText: 'Aucun événement à venir n’est publié pour le moment.' });
     renderEvents(pastRoot, past, { emptyText: 'Les archives des événements publiés apparaîtront ici.' });
   } catch {
